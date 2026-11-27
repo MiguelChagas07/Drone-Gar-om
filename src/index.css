@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:disabled { cursor: not-allowed; opacity: 0.65; }
+}
+
+@layer components {
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-[#a13a2e]; }
+  .nav-link { @apply items-center rounded-full px-4 py-2 text-sm font-bold text-[#5d4841] transition hover:bg-white/70 hover:text-[#a7232d]; }
+  .nav-link.active { @apply bg-white text-[#a7232d] shadow-sm; }
+  .btn-primary { @apply inline-flex items-center rounded-full bg-[#a7232d] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(167,35,45,.2)] transition hover:-translate-y-0.5 hover:bg-[#8f1721] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a7232d]; }
+  .btn-secondary { @apply inline-flex items-center rounded-full border border-[#dccbc2] bg-white px-5 py-2.5 text-sm font-bold text-[#5d3028] transition hover:-translate-y-0.5 hover:border-[#c9afa3] hover:bg-[#fff7f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a7232d]; }
+  .btn-danger { @apply inline-flex items-center rounded-full border border-[#efc4c5] bg-[#fff5f4] px-5 py-2.5 text-sm font-bold text-[#a7232d] transition hover:bg-[#fde7e5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a7232d]; }
+  .panel { @apply rounded-3xl border border-[#eaded8] bg-white shadow-[0_10px_35px_rgba(75,45,34,.045)]; }
+  .field-label { @apply mb-2 block text-sm font-bold text-[#5d4841]; }
+  .field-input { @apply min-h-12 w-full rounded-2xl border border-[#ddcec6] bg-white px-4 text-[15px] text-[#351c18] outline-none transition placeholder:text-[#ae9c94] focus:border-[#a7232d] focus:ring-4 focus:ring-[#a7232d]/10; }
+  .alert-error { @apply rounded-2xl border border-[#efc4c5] bg-[#fff5f4] px-4 py-3 text-sm font-semibold text-[#9a2028]; }
+  .alert-success { @apply rounded-2xl border border-[#cfe4d3] bg-[#edf8ef] px-4 py-3 text-sm font-semibold text-[#287a3e]; }
+  .status-dot { @apply inline-block h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_0_4px_rgba(255,255,255,.7)]; }
+  .status-pill { @apply inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold; }
+  .status-em-preparo { @apply bg-[#fff0df] text-[#9a5518]; }
+  .status-aguardando-drone { @apply bg-[#f2ecff] text-[#6940a1]; }
+  .status-em-entrega { @apply bg-[#e8f1ff] text-[#315f99]; }
+  .status-entregue { @apply bg-[#e9f7ec] text-[#287a3e]; }
+  .status-cancelado { @apply bg-[#f5eeee] text-[#835c5b]; }
+}
